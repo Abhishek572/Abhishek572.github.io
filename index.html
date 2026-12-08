@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Barot · Magento 2 & Adobe Commerce Developer</title>
+<meta name="description" content="Abhishek Barot — Magento 2 / Adobe Commerce developer in Ahmedabad. Custom modules, GraphQL & REST APIs, payment integrations, Hyvä, Adobe App Builder and performance tuning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1521; --bg2:#151d2c; --card:#1a2333; --line:#273246;
+    --text:#e6e9ef; --muted:#9aa5b8; --accent:#f08a4b; --accent2:#ffb27d;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,21,33,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--mono);font-weight:500;color:var(--accent)}
+  .logo span{color:var(--muted)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{padding:110px 0 90px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(600px 300px at 85% 20%,rgba(240,138,75,.14),transparent 70%),
+     linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,
+     linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;
+     opacity:.35;mask-image:linear-gradient(to bottom,#000 40%,transparent);pointer-events:none}
+  .hero .wrap{position:relative}
+  .tag{font-family:var(--mono);font-size:.85rem;color:var(--accent);margin-bottom:18px;display:inline-flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{max-width:640px;margin-top:22px;font-size:1.13rem;color:var(--muted)}
+  .lead b{color:var(--text);font-weight:500}
+  .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:8px;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn.primary{background:var(--accent);color:#1a0f07}
+  .btn.primary:hover{background:var(--accent2)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;max-width:720px}
+  .stat{border-left:2px solid var(--accent);padding-left:16px}
+  .stat b{display:block;font-size:2rem;font-weight:700}
+  .stat span{font-size:.88rem;color:var(--muted)}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .sec-label{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h2{font-size:2rem;font-weight:700;letter-spacing:-.01em;margin-bottom:40px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);border-color:rgba(240,138,75,.5)}
+  .card h3{font-size:1.25rem;margin-bottom:6px}
+  .card .kicker{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-bottom:12px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .card ul{margin:14px 0 0 18px;color:var(--muted);font-size:.9rem}
+  .card li{margin-bottom:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+  .chip{font-family:var(--mono);font-size:.75rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--bg2)}
+
+  /* achievements */
+  .ach{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ach .card{background:linear-gradient(135deg,rgba(240,138,75,.1),var(--card) 60%)}
+  .big{font-size:2.6rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:12px}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;margin-bottom:42px}
+  .job::before{content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .job:first-child::before{background:var(--accent)}
+  .job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+  .job h3{font-size:1.15rem}
+  .when{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+  .org{color:var(--accent2);font-size:.95rem;margin:2px 0 10px}
+  .job ul{margin-left:18px;color:var(--muted);font-size:.95rem}
+  .job li{margin-bottom:5px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+  .skill-group h4{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
+  .skill-group .chips{padding-top:0}
+  .skill-group .chip{color:var(--text);font-size:.8rem}
+
+  /* edu */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .edu .card h3{font-size:1.05rem}
+  .badge{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(240,138,75,.15);color:var(--accent)}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 32px}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted);font-family:var(--mono)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .stat b{font-size:1.5rem}
+    .ach,.two{grid-template-columns:1fr}
+    .hero{padding:72px 0 60px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">abhishek<span>.barot</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span>Available for freelance &amp; full-time roles</div>
+    <h1>Hi, I'm Abhishek.<br>I build <em>Magento 2</em> stores<br>that are fast and scale.</h1>
+    <p class="lead">Magento 2 / Adobe Commerce developer based in Ahmedabad with <b>3+ years</b> building custom modules, <b>GraphQL &amp; REST APIs</b>, payment integrations and <b>Hyvä</b> storefronts. I also work with <b>Adobe App Builder</b> and build Python automation and Local LLM coding tools.</p>
+    <div class="cta">
+      <a href="#projects" class="btn primary">See my work</a>
+      <a href="mailto:abarot163@gmail.com" class="btn ghost">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3+</b><span>years with Magento 2</span></div>
+      <div class="stat"><b>35%</b><span>faster page loads delivered</span></div>
+      <div class="stat"><b>5</b><span>featured store projects</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label reveal">01 / Projects</div>
+    <h2 class="reveal">Selected work</h2>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="kicker">Built from scratch</div>
+        <h3>IdeaOman</h3>
+        <p>Magento 2 eCommerce store with a custom <b>PC Builder</b> as its main feature.</p>
+        <ul>
+          <li>PC Builder built as a custom module: customers configure a PC by picking components</li>
+          <li>Handled end to end: install, config, modules and storefront</li>
+          <li>Modular, maintainable code following Magento 2 best practices</li>
+        </ul>
+        <div class="chips"><span class="chip">Magento 2</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="kicker">Adobe App Builder</div>
+        <h3>KGS Diamond</h3>
+        <p>App Builder development plus a codebase cleanup to Magento 2 coding standards.</p>
+        <ul>
+          <li>App Builder features that extend the store outside core Magento</li>
+          <li>Refactored custom code to meet coding standards for readability and maintainability</li>
+        </ul>
+        <div class="chips"><span class="chip">Magento 2</span><span class="chip">App Builder</span><span class="chip">PHP</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="kicker">API layer</div>
+        <h3>JPW</h3>
+        <p>Improvements and new features across the store's <b>GraphQL API</b> layer.</p>
+        <ul>
+          <li>Tuned existing GraphQL APIs for performance and cleaner responses</li>
+          <li>New functionality with custom schema and resolvers</li>
+        </ul>
+        <div class="chips"><span class="chip">Magento 2</span><span class="chip">GraphQL</span><span class="chip">PHP</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="kicker">Payments</div>
+        <h3>Samyakk</h3>
+        <p><b>GoKwik</b> payment method integration in the Magento 2 checkout.</p>
+        <ul>
+          <li>GoKwik integrated as a custom payment module</li>
+          <li>Payment flow wired into Magento order handling so results reach the order</li>
+        </ul>
+        <div class="chips"><span class="chip">Magento 2</span><span class="chip">GoKwik</span><span class="chip">Checkout</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="kicker">Built from scratch</div>
+        <h3>Tool Trader</h3>
+        <p>Store with a heavily <b>customized product detail page</b>.</p>
+        <ul>
+          <li>Custom PDP with features well beyond the default product page</li>
+          <li>Full store setup, custom modules and configuration</li>
+        </ul>
+        <div class="chips"><span class="chip">Magento 2</span><span class="chip">Custom PDP</span><span class="chip">PHP</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-label reveal">02 / Highlights</div>
+    <h2 class="reveal">Key achievements</h2>
+    <div class="ach">
+      <div class="card reveal">
+        <div class="big">35%</div>
+        <h3>Faster page loads</h3>
+        <p>Made a high-traffic Magento 2 platform load 35% faster through caching, indexing and code refactoring, improving user experience and conversions.</p>
+      </div>
+      <div class="card reveal">
+        <div class="big">AI</div>
+        <h3>Local LLM coding assistant</h3>
+        <p>Built a Principal Architect-level AI coding assistant on Local LLM infrastructure, giving cost-efficient help with Magento development, debugging and architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label reveal">03 / Experience</div>
+    <h2 class="reveal">Where I've worked</h2>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-head"><h3>Magento 2 Backend Developer</h3><span class="when">11/2025 – Present</span></div>
+        <div class="org">Magneto IT Solutions · Ahmedabad</div>
+        <ul>
+          <li>Custom modules, API integrations, admin enhancements and checkout customizations for scalable stores</li>
+          <li>Adobe App Builder applications extending Adobe Commerce with external integrations</li>
+          <li>Backend support for Hyvä projects with clean modular architecture</li>
+          <li>Production debugging, extension conflicts and database query optimization on live stores</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Magento 2 Developer</h3><span class="when">05/2024 – 10/2025</span></div>
+        <div class="org">Techtic Technolabs · Ahmedabad</div>
+        <ul>
+          <li>Bespoke Magento 2 modules, integrations and workflows for clients across industries</li>
+          <li>Performance, security and scalability work; led deployments from server setup to go-live</li>
+          <li>Worked directly with clients and cross-functional teams, driving repeat business</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Magento 2 Developer</h3><span class="when">05/2023 – 05/2024</span></div>
+        <div class="org">Design'N'Buy · Ahmedabad</div>
+        <ul>
+          <li>Improved page load speed by 35% on a high-traffic store</li>
+          <li>Custom modules and extensions; automated CI/CD with zero-downtime releases</li>
+          <li>Resolved critical production issues and applied SEO changes that grew organic traffic</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Python Developer</h3><span class="when">05/2021 – 08/2022</span></div>
+        <div class="org">Aim2Door Solutions · Ahmedabad</div>
+        <ul>
+          <li>Automation scripts and bots (Selenium, Requests, BeautifulSoup, Pandas) for data extraction, reporting and notifications</li>
+          <li>Custom tools that simplified workflows and cut manual effort</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label reveal">04 / Skills</div>
+    <h2 class="reveal">Toolbox</h2>
+    <div class="skills">
+      <div class="skill-group reveal"><h4>Platform</h4><div class="chips"><span class="chip">Magento 2 (CE/EE)</span><span class="chip">Adobe Commerce</span><span class="chip">Adobe App Builder</span><span class="chip">Hyvä Theme</span></div></div>
+      <div class="skill-group reveal"><h4>Backend &amp; APIs</h4><div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">OOP / MVC</span><span class="chip">REST</span><span class="chip">GraphQL</span><span class="chip">Composer</span><span class="chip">Custom modules</span></div></div>
+      <div class="skill-group reveal"><h4>Integrations</h4><div class="chips"><span class="chip">Payment gateways</span><span class="chip">GoKwik</span><span class="chip">Shipping</span></div></div>
+      <div class="skill-group reveal"><h4>Performance &amp; DevOps</h4><div class="chips"><span class="chip">Redis</span><span class="chip">Varnish</span><span class="chip">Caching</span><span class="chip">Linux server</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">SEO</span></div></div>
+      <div class="skill-group reveal"><h4>Python &amp; AI</h4><div class="chips"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">Pandas</span><span class="chip">BeautifulSoup</span><span class="chip">Local LLM</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="edu">
+  <div class="wrap">
+    <div class="sec-label reveal">05 / Education</div>
+    <h2 class="reveal">Education &amp; certification</h2>
+    <div class="two">
+      <div class="card reveal">
+        <h3>Bachelor of Information Technology</h3>
+        <p>LDRP Institute of Technology and Research, Gandhinagar</p>
+        <span class="when">08/2020 – 04/2023</span>
+      </div>
+      <div class="card reveal">
+        <h3>Diploma in Information Technology</h3>
+        <p>R. C. Technical Institute, Sola, Ahmedabad</p>
+        <span class="when">08/2020 – 04/2023</span>
+      </div>
+      <div class="card reveal">
+        <h3>Adobe Commerce Developer</h3>
+        <p>Adobe certification</p>
+        <span class="badge">In progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-label reveal">06 / Contact</div>
+    <h2 class="reveal">Let's build something</h2>
+    <p class="reveal">Need a custom Magento module, an integration, or a faster store? I'm open to freelance projects and full-time roles.</p>
+    <div class="cta reveal">
+      <a href="mailto:abarot163@gmail.com" class="btn primary">abarot163@gmail.com</a>
+      <a href="https://linkedin.com/in/abhishek-m-barot" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Abhishek Barot · Ahmedabad, India</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
